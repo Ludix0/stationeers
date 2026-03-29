@@ -1,0 +1,32 @@
+services:
+  stationeers:
+    image: ludix0/stationeers:latest
+    container_name: stationeers
+    restart: unless-stopped
+    volumes:
+      # PERSISTANCE : lie vos dossiers locaux aux dossiers du conteneur
+      - ${HOME}/volumes/stationeers/filesServer:/home/steam/stationeers_server
+      - $HOME/volumes/steamcmd:/home/steam/steamcmd
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UPDATE_ON_START=${UPDATE_ON_START}
+      # --- Paramètres de la partie ---
+      - SAVE_NAME=${SAVE_NAME}
+      - MAP_NAME=${MAP_NAME}
+      - DIFFICULTY=${DIFFICULTY}
+      - START_DAEMON=${START_DAEMON}
+      - SPAWN_POINT=${SPAWN_POINT}
+      # --- Paramètres du serveur ---
+      - SERVER_NAME=${SERVER_NAME}
+      - SERVER_PASSWORD=${SERVER_PASSWORD}
+      - MAX_PLAYERS=${MAX_PLAYERS}
+      - AUTH_SECRET=${AUTH_SECRET}
+      - GAME_PORT=${GAME_PORT}
+      - UPDATE_PORT=${UPDATE_PORT}
+      - AUTO_PAUSE=${AUTO_PAUSE}
+      - SAVE_INTERVAL=${SAVE_INTERVAL}
+    ports:
+      - "$jeux1:27016/udp"
+      - "$jeux1:27016/tcp"
+      - "$jeux2:27015/udp"
